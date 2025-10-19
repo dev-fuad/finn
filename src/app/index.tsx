@@ -7,20 +7,12 @@
  * @format
  */
 
-import { StyleSheet, Text, View } from "react-native";
+import { Text, View } from "react-native";
 
 export default function Index() {
   return (
-    <View style={styles.container}>
-      <Text>Home</Text>
+    <View className="flex-1 align-center justify-center">
+      <Text className="text-center dark:text-white">Home</Text>
     </View>
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    justifyContent: "center",
-    alignItems: "center",
-  },
-});

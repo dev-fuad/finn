@@ -7,6 +7,6 @@ module.exports = defineConfig([
   expoConfig,
   eslintPluginPrettierRecommended,
   {
-    ignores: ["dist/*"],
+    ignores: ["dist/*", ".expo/*", "node_modules/*", "src/uniwind.d.ts"],
   },
 ]);

@@ -8,7 +8,6 @@
  */
 
 import Feather from "@expo/vector-icons/Feather";
-import { View } from "react-native";
 import { Uniwind, useUniwind } from "uniwind";
 import IconButton from "./ui/IconButton";
 
@@ -26,8 +25,6 @@ export default function ThemeSwitch() {
   const t = themes.find((th) => th.name !== theme) || themes[0];
 
   return (
-    <View className="flex-row justify-end gap-2 p-4">
-      <IconButton iconName={t.icon} onPress={() => Uniwind.setTheme(t.name)} />
-    </View>
+    <IconButton iconName={t.icon} onPress={() => Uniwind.setTheme(t.name)} />
   );
 }

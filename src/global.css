@@ -38,17 +38,17 @@
 
   
 .card {
+  @apply custom-border;
   background-color: var(--color-background);
   padding: 16px;
-  @apply custom-border;
 }
 
 .icon-button {
+  @apply custom-border mt-1;
   height: 40px;
   width: 40px;
   align-items: center;
   justify-content: center;
   background-color: var(--color-background);
-  @apply custom-border;
   border-radius: 20px;
 }

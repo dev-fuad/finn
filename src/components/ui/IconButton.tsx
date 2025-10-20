@@ -18,8 +18,10 @@ export default function IconButton({
   iconName: keyof typeof Feather.glyphMap;
 }) {
   const { theme } = useUniwind();
+  const baseProps = ["icon-button", props.className].filter(Boolean).join(" ");
+
   return (
-    <Pressable className="icon-button mt-8" {...props}>
+    <Pressable {...props} className={baseProps}>
       <Feather
         name={iconName}
         size={20}

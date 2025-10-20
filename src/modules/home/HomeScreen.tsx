@@ -9,6 +9,7 @@
 
 import BankingCard from "@/components/BankingCard";
 import IconButton from "@/components/ui/IconButton";
+import { Link } from "expo-router";
 import { View } from "react-native";
 
 export default function HomeScreen() {
@@ -19,8 +20,10 @@ export default function HomeScreen() {
         cardHolder="Fuad Mohd. Firoz"
         expiryDate="12/25"
       />
-      <View className="flex-row gap-4 justify-center">
-        <IconButton iconName="send" />
+      <View className="flex-row gap-4 justify-center mt-8">
+        <Link href="/transfer" asChild>
+          <IconButton iconName="send" />
+        </Link>
         <IconButton iconName="trello" />
         <IconButton iconName="info" />
       </View>

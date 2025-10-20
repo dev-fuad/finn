@@ -27,13 +27,28 @@
   font-family: 'Inter', sans-serif;
 }
 
-.card {
-  background-color: var(--color-background);
-  padding: 16px;
+@utility custom-border {
   border-radius: 8px;
   border-style: solid;
   border-color: var(--color-stroke-25);
   box-shadow: -1px -2px 1px var(--color-stroke-50);
   border-bottom-width: 1px;
   border-right-width: 1px;
+}
+
+  
+.card {
+  background-color: var(--color-background);
+  padding: 16px;
+  @apply custom-border;
+}
+
+.icon-button {
+  height: 40px;
+  width: 40px;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--color-background);
+  @apply custom-border;
+  border-radius: 20px;
 }

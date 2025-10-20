@@ -7,17 +7,8 @@
  * @format
  */
 
-import BankingCard from "@/components/BankingCard";
-import { View } from "react-native";
+import HomeScreen from "@/modules/home/HomeScreen";
 
 export default function Index() {
-  return (
-    <View className="flex-1 align-center justify-center">
-      <BankingCard
-        cardNumber="**** **** **** 1234"
-        cardHolder="Fuad Mohd. Firoz"
-        expiryDate="12/25"
-      />
-    </View>
-  );
+  return <HomeScreen />;
 }

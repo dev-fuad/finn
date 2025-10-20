@@ -7,16 +7,17 @@
  * @format
  */
 
-import { Pressable, Text, View } from "react-native";
+import Feather from "@expo/vector-icons/Feather";
+import { View } from "react-native";
 import { Uniwind, useUniwind } from "uniwind";
+import IconButton from "./ui/IconButton";
 
 const themes: {
   name: "light" | "dark";
-  label: string;
-  icon: string;
+  icon: keyof typeof Feather.glyphMap;
 }[] = [
-  { name: "light", label: "Light", icon: "☀️" },
-  { name: "dark", label: "Dark", icon: "🌙" },
+  { name: "light", icon: "sun" },
+  { name: "dark", icon: "moon" },
 ];
 
 export default function ThemeSwitch() {
@@ -26,18 +27,7 @@ export default function ThemeSwitch() {
 
   return (
     <View className="flex-row justify-end gap-2 p-4">
-      <Pressable
-        key={t.name}
-        onPress={() => Uniwind.setTheme(t.name)}
-        className={`
-          px-4 py-2 rounded-lg
-          ${theme === t.name ? "bg-blue-500" : "bg-gray-200 dark:bg-gray-700"}
-        `}
-      >
-        <Text>
-          {t.icon} {t.label}
-        </Text>
-      </Pressable>
+      <IconButton iconName={t.icon} onPress={() => Uniwind.setTheme(t.name)} />
     </View>
   );
 }

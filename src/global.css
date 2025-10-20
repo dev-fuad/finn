@@ -1,2 +1,39 @@
 @import 'tailwindcss';
 @import 'uniwind';
+@layer theme {
+  @variant light {
+    --color-background: #ffffff;
+    --color-text: #1e1e1e;
+    --color-stroke: #ccc;
+
+    --color-stroke-50: #00000080;
+    --color-stroke-25: #00000040;
+  }
+
+  @variant dark {
+    --color-background: #000000;
+    --color-text: #f5f5f5;
+    --color-stroke: #ccc;
+
+    --color-stroke-50: #ffffff80;
+    --color-stroke-25: #ffffff40;
+  }
+}
+
+.text {
+  color: var(--color-text);
+  font-size: 16px;
+  line-height: 1.5;
+  font-family: 'Inter', sans-serif;
+}
+
+.card {
+  background-color: var(--color-background);
+  padding: 16px;
+  border-radius: 8px;
+  border-style: solid;
+  border-color: var(--color-stroke-25);
+  box-shadow: -1px -2px 1px var(--color-stroke-50);
+  border-bottom-width: 1px;
+  border-right-width: 1px;
+}

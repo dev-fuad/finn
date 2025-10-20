@@ -7,12 +7,17 @@
  * @format
  */
 
-import { Text, View } from "react-native";
+import BankingCard from "@/components/BankingCard";
+import { View } from "react-native";
 
 export default function Index() {
   return (
     <View className="flex-1 align-center justify-center">
-      <Text className="text-center dark:text-white">Home</Text>
+      <BankingCard
+        cardNumber="**** **** **** 1234"
+        cardHolder="Fuad Mohd. Firoz"
+        expiryDate="12/25"
+      />
     </View>
   );
 }

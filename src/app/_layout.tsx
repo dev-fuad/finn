@@ -7,9 +7,9 @@
  * @format
  */
 
-import ThemeSwitch from "@/components/ThemeSwitch";
 import "@/global.css";
 
+import ThemeSwitch from "@/components/ThemeSwitch";
 import { Slot } from "expo-router";
 import { Text } from "react-native";
 import { SafeAreaProvider, SafeAreaView } from "react-native-safe-area-context";
@@ -20,10 +20,10 @@ const StyledSafeAreaView = withUniwind(SafeAreaView);
 export default function Layout() {
   return (
     <SafeAreaProvider>
-      <StyledSafeAreaView className="flex-1 bg-white dark:bg-gray-900 p-4">
+      <StyledSafeAreaView className="flex-1 bg-white dark:bg-black p-4">
         <ThemeSwitch />
         <Slot />
-        <Text className="text-center dark:text-white">©️ 2025 Fuad</Text>
+        <Text className="text text-sm text-center">©️ 2025 Fuad</Text>
       </StyledSafeAreaView>
     </SafeAreaProvider>
   );

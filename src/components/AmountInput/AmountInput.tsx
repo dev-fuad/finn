@@ -7,7 +7,8 @@
  * @format
  */
 
-import { useRef } from "react";
+import { formatAmount, parseAmount } from "@/utils/formatAmount";
+import { useState } from "react";
 import {
   BlurEvent,
   FocusEvent,
@@ -20,6 +21,7 @@ import {
 export type AmountInputProps = TextInputProps & {
   inputClassName?: string;
   currencySymbol?: string;
+  value?: number;
 };
 
 export default function AmountInput({
@@ -35,22 +37,26 @@ export default function AmountInput({
     .filter(Boolean)
     .join(" ");
 
-  const inputValue = useRef<string>(props.value);
+  const [inputValue, setInputValue] = useState<string>(() =>
+    formatAmount(props.value ?? 0),
+  );
 
   const onChangeText = (text: string) => {
-    inputValue.current = text;
+    setInputValue(text);
     if (props.onChangeText) {
       props.onChangeText(text);
     }
   };
 
   const onFocus = (e: FocusEvent) => {
+    setInputValue((value) => parseAmount(value).toString());
     if (props.onFocus) {
       props.onFocus(e);
     }
   };
 
   const onBlur = (e: BlurEvent) => {
+    setInputValue((value) => formatAmount(Number(value)));
     if (props.onBlur) {
       props.onBlur(e);
     }
@@ -66,6 +72,8 @@ export default function AmountInput({
         onChangeText={onChangeText}
         onFocus={onFocus}
         onBlur={onBlur}
+        value={inputValue}
+        keyboardType="decimal-pad"
       />
     </View>
   );

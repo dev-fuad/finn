@@ -33,9 +33,7 @@ export default function AmountInput({
   const baseClass = ["card flex-row items-center", className]
     .filter(Boolean)
     .join(" ");
-  const inputClass = ["flex-1 text-right text", inputClassName]
-    .filter(Boolean)
-    .join(" ");
+  const inputClass = ["flex-1 text", inputClassName].filter(Boolean).join(" ");
 
   const [inputValue, setInputValue] = useState<string>(() =>
     formatAmount(props.value ?? 0),
@@ -74,6 +72,8 @@ export default function AmountInput({
         onBlur={onBlur}
         value={inputValue}
         keyboardType="decimal-pad"
+        textAlign="right"
+        clearTextOnFocus={Number(inputValue) === 0}
       />
     </View>
   );
